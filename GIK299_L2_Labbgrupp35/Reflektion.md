@@ -1,9 +1,9 @@
-using System;
+# Reflektion
 
-class TemperaturAnalys
-{
-// Ett värde för varje dag i maj.
-// Fasta, påhittade heltal gör det lätt att kontrollera resultaten.
-// Heltal gör också att vi inte behöver avrunda inför typvärdet.
-private int[] temperaturer =
-   
+En array passar bra för vår uppgift eftersom maj har 31 dagar.
+Vi vet därför redan från början hur många temperaturer vi
+behöver lagra. Med hjälp av en for-loop kan vi gå igenom
+alla temperaturer i arrayen.
+
+En nackdel vi ser är att en array har en fast storlek,
+vilket kan bli ett problem om Disa vill lägga till fler dagar.
