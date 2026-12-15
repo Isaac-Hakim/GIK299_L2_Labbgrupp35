@@ -30,10 +30,12 @@ class TemperaturAnalys
     public void VisaMedeltemperatur()
     {
         double summa = 0;
+
         for (int i = 0; i < temperaturer.Length; i++)
         {
             summa = summa + temperaturer[i];
         }
+
         double medel = summa / temperaturer.Length;
         Console.WriteLine("Medeltemperaturen är " + medel.ToString("F1") + " grader.");
     }
@@ -41,11 +43,13 @@ class TemperaturAnalys
     public void VisaHogstaTemperatur()
     {
         int hogsta = temperaturer[0];
+
         for (int i = 1; i < temperaturer.Length; i++)
         {
             if (temperaturer[i] > hogsta)
                 hogsta = temperaturer[i];
         }
+
         Console.WriteLine("Högsta temperaturen är " + hogsta + " grader.");
 
         // Visa samtliga dagar som delar högsta värdet.
@@ -59,11 +63,13 @@ class TemperaturAnalys
     public void VisaLagstaTemperatur()
     {
         int lagsta = temperaturer[0];
+
         for (int i = 1; i < temperaturer.Length; i++)
         {
             if (temperaturer[i] < lagsta)
                 lagsta = temperaturer[i];
         }
+
         Console.WriteLine("Lägsta temperaturen är " + lagsta + " grader.");
 
         for (int i = 0; i < temperaturer.Length; i++)
@@ -77,6 +83,7 @@ class TemperaturAnalys
     {
         // Kopiera så att originalets datumordning inte ändras.
         int[] kopia = new int[temperaturer.Length];
+
         for (int i = 0; i < temperaturer.Length; i++)
         {
             kopia[i] = temperaturer[i];
@@ -117,6 +124,7 @@ class TemperaturAnalys
             for (int i = 0; i < kopia.Length - 1 - varv; i++)
             {
                 bool byt = false;
+
                 if (stigande && kopia[i] > kopia[i + 1])
                     byt = true;
                 else if (!stigande && kopia[i] < kopia[i + 1])
@@ -144,6 +152,7 @@ class TemperaturAnalys
     public void VisaDagarOver(double grans)
     {
         bool hittad = false;
+
         for (int i = 0; i < temperaturer.Length; i++)
         {
             // Högre än gränsen, inte lika med.
@@ -156,7 +165,9 @@ class TemperaturAnalys
 
         if (!hittad)
             Console.WriteLine("Ingen dag har en temperatur över " + grans + " grader.");
-    }    public void VisaDagOchGrannar(int dag)
+    }
+
+    public void VisaDagOchGrannar(int dag)
     {
         if (dag < 1 || dag > temperaturer.Length)
         {
@@ -164,18 +175,27 @@ class TemperaturAnalys
             return;
         }
 
-        // Visa föregående dag om den finns.
+        // Visa föregående dag eller meddela att den saknas.
         if (dag > 1)
         {
             VisaDag(dag - 1);
         }
+        else
+        {
+            Console.WriteLine("Det finns ingen föregående dag i maj.");
+        }
 
+        // Visa den valda dagen.
         VisaDag(dag);
 
-        // Visa nästa dag om den finns.
+        // Visa efterföljande dag eller meddela att den saknas.
         if (dag < temperaturer.Length)
         {
             VisaDag(dag + 1);
+        }
+        else
+        {
+            Console.WriteLine("Det finns ingen efterföljande dag i maj.");
         }
     }
 
@@ -200,6 +220,13 @@ class TemperaturAnalys
             {
                 flest = antal;
             }
+        }
+
+        // Om varje temperatur bara förekommer en gång finns inget typvärde.
+        if (flest == 1)
+        {
+            Console.WriteLine("Alla temperaturer är olika.");
+            return;
         }
 
         Console.WriteLine("Vanligaste temperaturen eller temperaturerna:");
