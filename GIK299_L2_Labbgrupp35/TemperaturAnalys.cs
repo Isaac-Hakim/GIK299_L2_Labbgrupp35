@@ -6,7 +6,8 @@ class TemperaturAnalys
     // Fasta, påhittade heltal gör det lätt att kontrollera resultaten.
     // Heltal gör också att vi inte behöver avrunda inför typvärdet.
     private int[] temperaturer =
-    10, 12, 8, 14, 16, 12, 15, 18, 20, 17,
+    {
+        10, 12, 8, 14, 16, 12, 15, 18, 20, 17,
         15, 12, 14, 19, 21, 22, 18, 16, 15, 13,
         11, 8, 10, 14, 17, 20, 22, 19, 16, 15, 18
     };
@@ -46,6 +47,7 @@ class TemperaturAnalys
                 hogsta = temperaturer[i];
         }
         Console.WriteLine("Högsta temperaturen är " + hogsta + " grader.");
+
         // Visa samtliga dagar som delar högsta värdet.
         for (int i = 0; i < temperaturer.Length; i++)
         {
@@ -63,6 +65,7 @@ class TemperaturAnalys
                 lagsta = temperaturer[i];
         }
         Console.WriteLine("Lägsta temperaturen är " + lagsta + " grader.");
+
         for (int i = 0; i < temperaturer.Length; i++)
         {
             if (temperaturer[i] == lagsta)
@@ -78,9 +81,11 @@ class TemperaturAnalys
         {
             kopia[i] = temperaturer[i];
         }
+
         Array.Sort(kopia);
         int mitten = kopia.Length / 2;
         double median;
+
         if (kopia.Length % 2 == 1)
         {
             median = kopia[mitten];
@@ -90,6 +95,7 @@ class TemperaturAnalys
             // Jämnt antal: medelvärdet av de två mittersta värdena.
             median = ((double)kopia[mitten - 1] + kopia[mitten]) / 2;
         }
+
         Console.WriteLine("Medianen är " + median.ToString("F1") + " grader.");
     }
 
@@ -97,11 +103,13 @@ class TemperaturAnalys
     {
         int[] kopia = new int[temperaturer.Length];
         int[] dagar = new int[temperaturer.Length];
+
         for (int i = 0; i < temperaturer.Length; i++)
         {
             kopia[i] = temperaturer[i];
             dagar[i] = i + 1;
         }
+
         // Enkel bubbelsortering: byt grannar som ligger i fel ordning.
         // Dagnumren flyttas samtidigt så att datum och temperatur hör ihop.
         for (int varv = 0; varv < kopia.Length - 1; varv++)
@@ -119,12 +127,14 @@ class TemperaturAnalys
                     int tillfalligTemperatur = kopia[i];
                     kopia[i] = kopia[i + 1];
                     kopia[i + 1] = tillfalligTemperatur;
+
                     int tillfalligDag = dagar[i];
                     dagar[i] = dagar[i + 1];
                     dagar[i + 1] = tillfalligDag;
                 }
             }
         }
+
         for (int i = 0; i < kopia.Length; i++)
         {
             Console.WriteLine(dagar[i] + " maj: " + kopia[i] + " grader.");
@@ -143,6 +153,91 @@ class TemperaturAnalys
                 hittad = true;
             }
         }
+
         if (!hittad)
             Console.WriteLine("Ingen dag har en temperatur över " + grans + " grader.");
+    }    public void VisaDagOchGrannar(int dag)
+    {
+        if (dag < 1 || dag > temperaturer.Length)
+        {
+            Console.WriteLine("Välj en dag mellan 1 och " + temperaturer.Length + ".");
+            return;
+        }
+
+        // Visa föregående dag om den finns.
+        if (dag > 1)
+        {
+            VisaDag(dag - 1);
+        }
+
+        VisaDag(dag);
+
+        // Visa nästa dag om den finns.
+        if (dag < temperaturer.Length)
+        {
+            VisaDag(dag + 1);
+        }
     }
+
+    public void VisaVanligasteTemperatur()
+    {
+        int flest = 0;
+
+        // Ta reda på hur många gånger det vanligaste värdet förekommer.
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            int antal = 0;
+
+            for (int j = 0; j < temperaturer.Length; j++)
+            {
+                if (temperaturer[j] == temperaturer[i])
+                {
+                    antal++;
+                }
+            }
+
+            if (antal > flest)
+            {
+                flest = antal;
+            }
+        }
+
+        Console.WriteLine("Vanligaste temperaturen eller temperaturerna:");
+
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            bool redanVisad = false;
+
+            // Kontrollera om samma temperatur finns tidigare i arrayen.
+            for (int j = 0; j < i; j++)
+            {
+                if (temperaturer[j] == temperaturer[i])
+                {
+                    redanVisad = true;
+                    break;
+                }
+            }
+
+            if (redanVisad)
+            {
+                continue;
+            }
+
+            int antal = 0;
+
+            for (int j = 0; j < temperaturer.Length; j++)
+            {
+                if (temperaturer[j] == temperaturer[i])
+                {
+                    antal++;
+                }
+            }
+
+            if (antal == flest)
+            {
+                Console.WriteLine(
+                    temperaturer[i] + " grader, förekommer " + antal + " gånger.");
+            }
+        }
+    }
+}
